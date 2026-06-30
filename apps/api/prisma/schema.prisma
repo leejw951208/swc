@@ -1,0 +1,17 @@
+// SWC api Prisma schema (Prisma 7)
+// Docs: https://www.prisma.io/docs
+//
+// 실제 모델 정의와 첫 migration은 다음 단계에서 진행합니다.
+// (CLAUDE.md 규칙: 기존 migration 수정 금지, 새 migration 생성)
+//
+// 연결 URL은 prisma.config.ts(DATABASE_URL)에서 읽고,
+// 런타임 PrismaClient는 @prisma/adapter-pg driver adapter를 사용합니다.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

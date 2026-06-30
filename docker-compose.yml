@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: swc-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: swc
+      POSTGRES_PASSWORD: swc
+      POSTGRES_DB: swc
+    ports:
+      - '5432:5432'
+    volumes:
+      - swc-pgdata:/var/lib/postgresql/data
+
+volumes:
+  swc-pgdata:
