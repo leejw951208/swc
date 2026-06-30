@@ -1,11 +1,9 @@
 // SWC api Prisma schema (Prisma 7)
 // Docs: https://www.prisma.io/docs
 //
-// 실제 모델 정의와 첫 migration은 다음 단계에서 진행합니다.
-// (CLAUDE.md 규칙: 기존 migration 수정 금지, 새 migration 생성)
-//
 // 연결 URL은 prisma.config.ts(DATABASE_URL)에서 읽고,
 // 런타임 PrismaClient는 @prisma/adapter-pg driver adapter를 사용합니다.
+// (CLAUDE.md 규칙: 기존 migration 수정 금지, 새 migration 생성)
 
 generator client {
   provider = "prisma-client"
@@ -14,4 +12,13 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// privacy-first: PII를 남기지 않는 최소 식별자 모델.
+// email/비밀번호 등은 인증 단계에서, 관계/세션 모델은 연결 방식 확정 후 추가한다.
+model User {
+  id          String   @id @default(uuid(7))
+  displayName String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
